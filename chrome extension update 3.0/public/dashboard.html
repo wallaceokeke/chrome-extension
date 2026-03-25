@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Profie</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+<div class="loading-overlay" id="pageLoader">
+  <div class="spinner"></div>
+  <span style="color:var(--text-muted);font-size:.85rem">Loading dashboard…</span>
+</div>
+
+<div class="app-layout">
+
+  <!-- ── SIDEBAR ───────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="9" fill="#131E2E"/>
+        <path d="M18 4L30 10v8.5c0 6.2-5 12-12 13.5C11 30.5 6 24.7 6 18.5V10L18 4z" fill="#1F3048" stroke="#CCCFD4" stroke-width="0.8"/>
+        <rect x="10.5" y="21" width="2.5" height="5.5" rx="0.7" fill="#5C86A3"/>
+        <rect x="14.5" y="17.5" width="2.5" height="9" rx="0.7" fill="#5C86A3"/>
+        <rect x="18.5" y="13.5" width="2.5" height="13" rx="0.7" fill="#5C86A3"/>
+        <rect x="22.5" y="19" width="2.5" height="7.5" rx="0.7" fill="#5C86A3" opacity="0.7"/>
+      </svg>
+      <div>
+        <div class="sidebar-logo-badge">Profie</div>
+        <div class="sidebar-logo-sub">Trade Platform</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <div class="nav-item active" data-section="overview">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Overview
+      </div>
+      <div class="nav-item" data-section="profiles">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        API Profiles
+        <span class="nav-badge" id="profileCountBadge">0</span>
+      </div>
+      <div class="nav-item" data-section="subscription">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        Subscription
+      </div>
+
+      <div class="nav-section-label">Trading</div>
+      <div class="nav-item" data-section="binance">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        Binance Markets
+      </div>
+
+      <div class="nav-section-label">Account</div>
+      <div class="nav-item" data-section="settings">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info-mini">
+        <div class="avatar" id="sidebarAvatar">?</div>
+        <div>
+          <div class="user-name" id="sidebarName">Loading…</div>
+          <div class="user-plan" id="sidebarPlan">Free Plan</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-full" onclick="signOut()" style="font-size:.8rem;padding:8px 10px;justify-content:flex-start;gap:8px">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── TOP BAR ─────────────────────────────────────── -->
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="btn btn-ghost btn-icon" id="menuToggle" style="display:none">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="topbar-title" id="topbarTitle">Overview</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="topbarPlan"></span>
+      <div class="avatar" id="topbarAvatar" style="cursor:pointer" title="Profile">?</div>
+    </div>
+  </header>
+
+  <!-- ── MAIN CONTENT ────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- ════════ OVERVIEW ════════ -->
+    <section class="section active" id="section-overview">
+      <div class="page-header">
+        <h2>Welcome back, <span id="greetName">Trader</span> 👋</h2>
+        <p>Here's an overview of your trading account.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--primary-glow)">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </div>
+          <div class="stat-label">API Profiles</div>
+          <div class="stat-value" id="statProfiles">—</div>
+          <div class="stat-change">Max 5 profiles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--success-bg)">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--success)" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+          </div>
+          <div class="stat-label">Subscription</div>
+          <div class="stat-value" id="statPlan" style="font-size:1.1rem;padding-top:4px">—</div>
+          <div class="stat-change" id="statStatus">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--warning-bg)">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--warning)" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/></svg>
+          </div>
+          <div class="stat-label">Live Accounts</div>
+          <div class="stat-value" id="statLive">—</div>
+          <div class="stat-change" id="statLiveLimit">Requires Pro+</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:var(--info-bg)">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--info)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-label">Member Since</div>
+          <div class="stat-value" style="font-size:1rem;padding-top:4px" id="statMemberSince">—</div>
+          <div class="stat-change">Active account</div>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <!-- Recent profiles -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent API Profiles</div>
+              <div class="card-subtitle">Your saved Binance API connections</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="navigate('profiles')">Manage</button>
+          </div>
+          <div id="overviewProfiles">
+            <div class="empty-state"><div class="empty-icon">🔑</div><p>No profiles added yet</p></div>
+          </div>
+        </div>
+
+        <!-- Subscription summary -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Subscription</div>
+              <div class="card-subtitle">Your current plan details</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('subscription')">Upgrade</button>
+          </div>
+          <div id="overviewSub">
+            <div class="empty-state"><div class="empty-icon">💳</div><p>Loading…</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extension quick-start -->
+      <div class="card mt-4">
+        <div class="card-header">
+          <div class="card-title">🚀 Quick Start</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--primary-glow);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">1</div>
+            <div><div class="fw-600 text-sm">Install Extension</div><div class="text-sm text-muted">Load BTEP in Chrome developer mode</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--success-bg);color:var(--success);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">2</div>
+            <div><div class="fw-600 text-sm">Add API Profile</div><div class="text-sm text-muted">Connect your Binance testnet or live API</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--warning-bg);color:var(--warning);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">3</div>
+            <div><div class="fw-600 text-sm">Subscribe</div><div class="text-sm text-muted">Unlock live trading and multi-account features</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--info-bg);color:var(--info);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">4</div>
+            <div><div class="fw-600 text-sm">Start Trading</div><div class="text-sm text-muted">Execute trades from the extension popup</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ API PROFILES ════════ -->
+    <section class="section" id="section-profiles">
+      <div class="page-header">
+        <h2>API Profiles</h2>
+        <p>Manage your Binance trading connections. All keys are encrypted and synced securely across your devices.</p>
+      </div>
+
+      <div class="section-grid">
+        <!-- Profile Stats -->
+        <div class="card" style="grid-column:1/-1;padding:20px;background:linear-gradient(135deg, rgba(240,185,11,0.1) 0%, rgba(240,185,11,0.05) 100%)">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="width:48px;height:48px;background:var(--warning);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">🔑</div>
+              <div>
+                <div class="fw-600" style="font-size:1.1rem;color:var(--text-primary)"><span id="profileCountText">0</span> of 5 Profiles</div>
+                <div class="text-muted text-sm">Manage your Binance API connections</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="openAddProfile()" style="padding:10px 20px">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="margin-right:6px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Profile
+            </button>
+          </div>
+          <div class="progress-bar mt-3" style="height:6px">
+            <div class="progress-fill" id="profileProgressBar" style="width:0%;transition:width 0.3s ease"></div>
+          </div>
+        </div>
+
+        <!-- Profile Grid -->
+        <div id="profileList" class="profile-grid" style="grid-column:1/-1"></div>
+
+        <div class="alert alert-info" style="grid-column:1/-1">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/><circle cx="12" cy="10" r="3"/></svg>
+          API keys are <strong>AES-256 encrypted</strong> and stored securely in Firestore. Keys are synced across your devices and accessible in the Chrome extension.
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ ADD/EDIT PROFILE ════════ -->
+    <section class="section" id="section-profile-form">
+      <div class="page-header">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="btn btn-ghost btn-icon" onclick="navigate('profiles')" title="Back to Profiles">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <div>
+            <h2 id="profileFormTitle">Add API Profile</h2>
+            <p>Connect your Binance account for trading</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <div class="card" style="grid-column:1/-1;max-width:600px;margin:0 auto;width:100%">
+          <div id="profileFormAlert" class="alert alert-danger hidden" style="margin-bottom:20px"></div>
+
+          <!-- Name -->
+          <div class="form-group">
+            <label class="form-label">Profile Name <span style="color:var(--danger)">*</span></label>
+            <input class="form-control" id="profileName" placeholder="e.g. Main Account, Scalping Bot" maxlength="30" />
+            <div class="form-hint">A friendly name to identify this profile</div>
+          </div>
+
+          <!-- Type -->
+          <div class="form-group">
+            <label class="form-label">Account Type <span style="color:var(--danger)">*</span></label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
+              <button class="type-select-btn active" id="typeTestnetBtn" onclick="setProfileType('testnet')">
+                <div style="font-size:28px;margin-bottom:8px">🟡</div>
+                <div class="fw-600" style="margin-bottom:4px">Testnet</div>
+                <div class="text-xs text-muted">Practice with fake money</div>
+              </button>
+              <button class="type-select-btn" id="typeLiveBtn" onclick="setProfileType('live')">
+                <div style="font-size:28px;margin-bottom:8px">🟢</div>
+                <div class="fw-600" style="margin-bottom:4px">Live <span class="badge" style="background:var(--warning);color:var(--primary-text);font-size:9px;padding:2px 6px;margin-left:4px">PRO</span></div>
+                <div class="text-xs text-muted">Trade with real money</div>
+              </button>
+            </div>
+            <input type="hidden" id="profileType" value="testnet" />
+            <input type="hidden" id="editProfileId" value="" />
+          </div>
+
+          <!-- API Key -->
+          <div class="form-group">
+            <label class="form-label">API Key <span style="color:var(--danger)">*</span></label>
+            <div class="input-with-icon">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              <input class="form-control" type="password" id="profileApiKey" placeholder="Enter your Binance API Key" autocomplete="off" style="padding-left:42px;padding-right:42px" />
+              <button type="button" onclick="toggleFieldVisibility('profileApiKey',this)" class="input-action-btn" title="Show/hide">👁</button>
+            </div>
+            <div class="form-hint">Get this from your Binance account settings</div>
+          </div>
+
+          <!-- Secret Key -->
+          <div class="form-group">
+            <label class="form-label">Secret Key <span style="color:var(--danger)">*</span></label>
+            <div class="input-with-icon">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"><circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6m6.36-1.64l-4.24-4.24M10.89 10.89L6.65 6.65M23 12h-6M7 12H1m16.36 6.36l-4.24-4.24M10.89 13.11l-4.24 4.24"/></svg>
+              <input class="form-control" type="password" id="profileSecretKey" placeholder="Enter your Binance Secret Key" autocomplete="off" style="padding-left:42px;padding-right:42px" />
+              <button type="button" onclick="toggleFieldVisibility('profileSecretKey',this)" class="input-action-btn" title="Show/hide">👁</button>
+            </div>
+            <div class="form-hint">🔐 AES-256 encrypted and securely stored in Firestore. Synced across all your devices.</div>
+          </div>
+
+          <!-- Help Card -->
+          <div class="alert alert-info">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div>
+              <div class="fw-600" style="margin-bottom:4px">How to get Binance API Keys</div>
+              <ol style="margin:8px 0 0 20px;font-size:0.85rem;line-height:1.6">
+                <li>Log in to your Binance account</li>
+                <li>Go to Account → API Management</li>
+                <li>Create new API key with "Enable Spot & Margin Trading"</li>
+                <li>Copy the API Key and Secret Key here</li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
+            <div id="connectionTestResult" class="hidden" style="padding:12px;border-radius:8px;font-size:.85rem;margin-bottom:4px"></div>
+            <div style="display:flex;gap:12px">
+              <button class="btn btn-secondary" onclick="navigate('profiles')" style="flex:1">Cancel</button>
+              <button class="btn btn-warning" onclick="testConnectionFromDashboard()" style="flex:1" id="testConnectionBtn">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="margin-right:6px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                Test Connection
+              </button>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="saveProfileFromDashboard()" id="saveProfileBtn" disabled title="Test connection first">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" style="margin-right:6px"><polyline points="20 6 9 17 4 12"/></svg>
+              Save Profile
+            </button>
+            <div class="text-xs text-muted" style="text-align:center" id="saveHint">⚠ You must test the connection before saving</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ SUBSCRIPTION ════════ -->
+    <section class="section" id="section-subscription">
+      <div class="page-header">
+        <h2>Subscription</h2>
+        <p>Manage your plan and billing.</p>
+      </div>
+
+      <!-- Current plan -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">Current Plan</div>
+        </div>
+        <div id="currentPlanInfo">
+          <div class="empty-state"><div class="spinner" style="width:24px;height:24px;border-width:2px"></div></div>
+        </div>
+      </div>
+
+      <!-- Plan options -->
+      <div class="card-title mb-3">Choose a Plan</div>
+      <div class="plan-grid">
+
+        <!-- Free -->
+        <div class="plan-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">$0 <span>/ month</span></div>
+          <div class="plan-desc">Get started with testnet trading</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> 1 Testnet profile</li>
+            <li><span class="check">✓</span> Chrome extension access</li>
+            <li><span class="check">✓</span> Paper trading</li>
+            <li style="opacity:.4"><span>✕</span> Live trading</li>
+            <li style="opacity:.4"><span>✕</span> Multi-account</li>
+          </ul>
+          <button class="btn btn-secondary btn-full" disabled id="freePlanBtn">Current Plan</button>
+        </div>
+
+        <!-- Pro -->
+        <div class="plan-card featured">
+          <div class="plan-badge">Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">$29 <span>/ month</span></div>
+          <div class="plan-desc">For active traders ready to go live</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Up to 5 API profiles</li>
+            <li><span class="check">✓</span> 1 Live trading account</li>
+            <li><span class="check">✓</span> Real-time WebSocket data</li>
+            <li><span class="check">✓</span> Position monitoring</li>
+            <li style="opacity:.4"><span>✕</span> Multi-account trading</li>
+          </ul>
+          <button class="btn btn-primary btn-full" id="proUpgradeBtn" onclick="subscribe('pro')">Upgrade to Pro</button>
+        </div>
+
+        <!-- Premium -->
+        <div class="plan-card">
+          <div class="plan-badge" style="background:var(--info)">Best Value</div>
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">$79 <span>/ month</span></div>
+          <div class="plan-desc">For professional multi-account traders</div>
+          <ul class="plan-features">
+            <li><span class="check">✓</span> Unlimited profiles</li>
+            <li><span class="check">✓</span> Up to 5 live accounts</li>
+            <li><span class="check">✓</span> Multi-account simultaneous trades</li>
+            <li><span class="check">✓</span> Priority support</li>
+            <li><span class="check">✓</span> Advanced position monitoring</li>
+          </ul>
+          <button class="btn btn-primary btn-full" id="premiumUpgradeBtn" onclick="subscribe('premium')" style="background:var(--info);border-color:var(--info)">Upgrade to Premium</button>
+        </div>
+
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-header">
+          <div class="card-title">Billing Actions</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-secondary" id="managePortalBtn" onclick="openBillingPortal()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+            Manage Billing
+          </button>
+          <button class="btn btn-secondary" id="cancelSubBtn" onclick="cancelSubscription()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            Cancel Subscription
+          </button>
+        </div>
+        <p class="text-sm text-muted mt-3">Cancellations take effect at the end of the billing period. Your data is retained for 30 days after cancellation.</p>
+      </div>
+    </section>
+
+    <!-- ════════ BINANCE MARKETS ════════ -->
+    <section class="section" id="section-binance">
+      <div class="page-header">
+        <h2>Binance Markets</h2>
+        <p>Live crypto prices. Data refreshes every 10 seconds.</p>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <div class="card-title">Live Ticker</div>
+          <button class="btn btn-secondary btn-sm" id="refreshTickerBtn" onclick="loadTickers()">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div id="tickerGrid" class="ticker-grid">
+          <div class="empty-state" style="grid-column:1/-1"><div class="spinner" style="width:24px;height:24px;border-width:2px"></div><p>Loading prices…</p></div>
+        </div>
+      </div>
+
+      <div class="section-grid">
+        <div class="card">
+          <div class="card-title mb-3">Market Summary</div>
+          <div id="marketSummary" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+        <div class="card">
+          <div class="card-title mb-3">Extension Controls</div>
+          <p class="text-sm text-muted mb-3">The extension handles live trading. Use the popup to execute trades.</p>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="alert alert-info" style="font-size:.8rem">
+              Open the BTEP Chrome extension popup to place and manage live trades.
+            </div>
+            <div style="font-size:.82rem;color:var(--text-secondary)">
+              <strong>Extension features:</strong>
+              <ul style="margin-top:6px;padding-left:16px;display:flex;flex-direction:column;gap:4px">
+                <li>Market & Limit orders</li>
+                <li>Stop-loss / Take-profit</li>
+                <li>Position monitoring</li>
+                <li>Multi-account simultaneous execution</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ SETTINGS ════════ -->
+    <section class="section" id="section-settings">
+      <div class="page-header">
+        <h2>Settings</h2>
+        <p>Manage your account preferences.</p>
+      </div>
+
+      <div class="section-grid">
+        <!-- Profile settings -->
+        <div class="card">
+          <div class="card-title mb-4">Profile Information</div>
+          <div class="form-group">
+            <label class="form-label">Display Name</label>
+            <input type="text" class="form-control" id="settingName" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="settingEmail" disabled />
+            <div class="form-hint">Email cannot be changed here</div>
+          </div>
+          <button class="btn btn-primary" id="saveProfileBtn" onclick="saveProfile()">Save Changes</button>
+        </div>
+
+        <!-- Password -->
+        <div class="card">
+          <div class="card-title mb-4">Change Password</div>
+          <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" class="form-control" id="settingNewPwd" placeholder="Min. 8 characters" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-control" id="settingConfirmPwd" placeholder="Repeat password" />
+          </div>
+          <div id="pwdAlert" class="alert" style="display:none"></div>
+          <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+        </div>
+
+        <!-- Backend URL -->
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-title mb-4">Backend Configuration</div>
+          <div class="form-group">
+            <label class="form-label">API Server URL</label>
+            <div style="display:flex;gap:8px">
+              <input type="url" class="form-control" id="settingBackendUrl" placeholder="https://binanceconnect.vercel.app/api" />
+              <button class="btn btn-secondary" onclick="saveBackendUrl()">Save</button>
+              <button class="btn btn-ghost" onclick="testBackend()">Test</button>
+            </div>
+            <div class="form-hint">This is the URL of your BTEP backend server. The extension and dashboard share this setting.</div>
+          </div>
+          <div id="backendStatus" class="alert" style="display:none"></div>
+        </div>
+
+        <!-- Danger zone -->
+        <div class="card" style="grid-column:1/-1;border-color:rgba(239,68,68,0.3)">
+          <div class="card-title mb-2" style="color:var(--danger)">⚠ Danger Zone</div>
+          <p class="text-sm text-muted mb-4">These actions are permanent and cannot be undone.</p>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-danger" onclick="deleteAccount()">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Delete account confirm modal -->
+<div class="modal-overlay hidden" id="deleteAccountModal">
+  <div class="modal">
+    <h3 class="modal-title">Delete Account?</h3>
+    <p class="text-sm text-muted mb-3">This will permanently delete your account, all profiles, and cancel any active subscription. This cannot be undone.</p>
+    <div class="form-group">
+      <label class="form-label">Type DELETE to confirm</label>
+      <input type="text" class="form-control" id="deleteConfirmInput" placeholder="DELETE" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="document.getElementById('deleteAccountModal').classList.add('hidden')">Cancel</button>
+      <button class="btn btn-danger" onclick="confirmDeleteAccount()">Delete My Account</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

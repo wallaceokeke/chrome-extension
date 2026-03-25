@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Profie</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .admin-badge {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .user-row-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; color: white; flex-shrink: 0;
+    }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+    .filter-bar .form-control { max-width: 200px; padding: 7px 12px; font-size: .82rem; }
+  </style>
+</head>
+<body>
+
+<div class="loading-overlay" id="pageLoader">
+  <div class="spinner"></div>
+  <span style="color:var(--text-muted);font-size:.85rem">Loading admin panel…</span>
+</div>
+
+<div class="app-layout">
+
+  <!-- ── ADMIN SIDEBAR ──────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="9" fill="#131E2E"/>
+        <path d="M18 4L30 10v8.5c0 6.2-5 12-12 13.5C11 30.5 6 24.7 6 18.5V10L18 4z" fill="#1F3048" stroke="#CCCFD4" stroke-width="0.8"/>
+        <rect x="10.5" y="21" width="2.5" height="5.5" rx="0.7" fill="#5C86A3"/>
+        <rect x="14.5" y="17.5" width="2.5" height="9" rx="0.7" fill="#5C86A3"/>
+        <rect x="18.5" y="13.5" width="2.5" height="13" rx="0.7" fill="#5C86A3"/>
+        <rect x="22.5" y="19" width="2.5" height="7.5" rx="0.7" fill="#5C86A3" opacity="0.7"/>
+      </svg>
+      <div>
+        <div class="sidebar-logo-badge">Profie</div>
+        <div class="sidebar-logo-sub">Admin Panel</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Admin</div>
+      <div class="nav-item active" data-section="stats">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" data-section="users">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        Users
+        <span class="nav-badge" id="adminUserCount">—</span>
+      </div>
+      <div class="nav-item" data-section="subscriptions">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>
+        Subscriptions
+      </div>
+      <div class="nav-section-label">System</div>
+      <div class="nav-item" data-section="system">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        System
+      </div>
+      <div class="nav-item" data-section="admin-management">
+        <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Admin Roles
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info-mini">
+        <div class="avatar" id="adminAvatar">A</div>
+        <div>
+          <div class="user-name" id="adminName">Admin</div>
+          <span class="admin-badge">Admin</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:6px">
+        <a href="/dashboard.html" class="btn btn-ghost btn-sm" style="flex:1;justify-content:center">Dashboard</a>
+        <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" onclick="signOut()">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── TOP BAR ─────────────────────────────────────── -->
+  <header class="topbar">
+    <span class="topbar-title" id="topbarTitle">Admin Dashboard</span>
+    <div class="topbar-actions">
+      <span class="admin-badge">Admin Access</span>
+      <button class="btn btn-secondary btn-sm" onclick="loadAllData()">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+        Refresh
+      </button>
+    </div>
+  </header>
+
+  <!-- ── MAIN ─────────────────────────────────────────── -->
+  <main class="main-content">
+
+    <!-- ════════ STATS DASHBOARD ════════ -->
+    <section class="section active" id="section-stats">
+      <div class="page-header">
+        <h2>Platform Overview</h2>
+        <p>Real-time snapshot of the BTEP platform.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Users</div>
+          <div class="stat-value" id="statTotalUsers">—</div>
+          <div class="stat-change up" id="statNewUsers">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Active Subscriptions</div>
+          <div class="stat-value" id="statActiveSubs">—</div>
+          <div class="stat-change" id="statSubBreakdown">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pro Subscribers</div>
+          <div class="stat-value" id="statProSubs">—</div>
+          <div class="stat-change">$29/mo per user</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Premium Subscribers</div>
+          <div class="stat-value" id="statPremiumSubs">—</div>
+          <div class="stat-change">$79/mo per user</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Est. MRR</div>
+          <div class="stat-value" id="statMRR" style="font-size:1.3rem">—</div>
+          <div class="stat-change up">Monthly recurring</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Free Users</div>
+          <div class="stat-value" id="statFreeUsers">—</div>
+          <div class="stat-change">Conversion targets</div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="section-grid">
+        <div class="card">
+          <div class="card-title mb-4">Recent Signups</div>
+          <div id="recentSignups">
+            <div class="empty-state"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title mb-4">Subscription Breakdown</div>
+          <div id="subBreakdownChart" style="display:flex;flex-direction:column;gap:12px;padding-top:4px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ USERS ════════ -->
+    <section class="section" id="section-users">
+      <div class="page-header">
+        <h2>Users</h2>
+        <p>Manage all registered users.</p>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" class="form-control" id="userSearch" placeholder="🔍 Search email or name…" oninput="filterUsers()" />
+        <select class="form-control" id="planFilter" onchange="filterUsers()">
+          <option value="">All Plans</option>
+          <option value="free">Free</option>
+          <option value="pro">Pro</option>
+          <option value="premium">Premium</option>
+        </select>
+        <select class="form-control" id="statusFilter" onchange="filterUsers()">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="trialing">Trialing</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="none">None</option>
+        </select>
+        <button class="btn btn-secondary btn-sm" onclick="exportUsers()">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Plan</th>
+              <th>Status</th>
+              <th>Joined</th>
+              <th>Last Active</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTableBody">
+            <tr>
+              <td colspan="7">
+                <div class="empty-state"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="usersPagination" style="display:flex;justify-content:flex-end;gap:6px;margin-top:12px"></div>
+    </section>
+
+    <!-- ════════ SUBSCRIPTIONS ════════ -->
+    <section class="section" id="section-subscriptions">
+      <div class="page-header">
+        <h2>Subscriptions</h2>
+        <p>All subscription records across the platform.</p>
+      </div>
+
+      <div class="filter-bar">
+        <select class="form-control" id="subPlanFilter" onchange="filterSubs()">
+          <option value="">All Plans</option>
+          <option value="pro">Pro</option>
+          <option value="premium">Premium</option>
+        </select>
+        <select class="form-control" id="subStatusFilter" onchange="filterSubs()">
+          <option value="">All Statuses</option>
+          <option value="active">Active</option>
+          <option value="trialing">Trialing</option>
+          <option value="past_due">Past Due</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Plan</th>
+              <th>Status</th>
+              <th>Period End</th>
+              <th>Stripe ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="subsTableBody">
+            <tr><td colspan="6"><div class="empty-state"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ════════ SYSTEM ════════ -->
+    <section class="section" id="section-system">
+      <div class="page-header">
+        <h2>System</h2>
+        <p>Server configuration and health checks.</p>
+      </div>
+
+      <div class="section-grid">
+        <div class="card">
+          <div class="card-title mb-4">Server Health</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-sm">API Server</span>
+              <span class="badge badge-success" id="apiHealthBadge">Checking…</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-sm">Firebase</span>
+              <span class="badge badge-success" id="firebaseHealthBadge">Checking…</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-sm">Stripe</span>
+              <span class="badge" id="stripeHealthBadge">Checking…</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="text-sm">Webhooks</span>
+              <span class="badge" id="webhookHealthBadge">Checking…</span>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm mt-4" onclick="runHealthChecks()">Run Health Checks</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-4">Environment</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:.82rem">
+            <div style="display:flex;justify-content:space-between">
+              <span class="text-muted">Node Version</span>
+              <span id="nodeVersion">—</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span class="text-muted">API Version</span>
+              <span>1.0.0</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span class="text-muted">Firebase Project</span>
+              <span id="firebaseProject">—</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span class="text-muted">Stripe Mode</span>
+              <span id="stripeMode">—</span>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span class="text-muted">Uptime</span>
+              <span id="sysUptime">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Env variables checker -->
+        <div class="card" style="grid-column:1/-1">
+          <div class="card-title mb-3">Environment Variables Status</div>
+          <div id="envVarStatus" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px"></div>
+        </div>
+
+        <!-- Danger actions -->
+        <div class="card" style="grid-column:1/-1;border-color:rgba(239,68,68,0.3)">
+          <div class="card-title mb-2" style="color:var(--danger)">⚠ System Actions</div>
+          <p class="text-sm text-muted mb-4">Use with caution. These actions affect all users.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="clearExpiredSubs()">Clear Expired Subscriptions</button>
+            <button class="btn btn-danger" onclick="showSystemResetModal()">Factory Reset (Dev Only)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ ADMIN ROLES ════════ -->
+    <section class="section" id="section-admin-management">
+      <div class="page-header">
+        <h2>Admin Roles</h2>
+        <p>Grant or revoke admin access for users.</p>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-title mb-3">Grant Admin Access</div>
+        <div style="display:flex;gap:8px;align-items:flex-end">
+          <div class="form-group" style="flex:1;margin:0">
+            <label class="form-label">User Email or UID</label>
+            <input type="text" class="form-control" id="grantAdminInput" placeholder="user@example.com or Firebase UID" />
+          </div>
+          <button class="btn btn-danger" onclick="grantAdmin()" style="flex-shrink:0">Grant Admin</button>
+        </div>
+        <div id="grantAdminAlert" class="alert mt-3" style="display:none"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title mb-3">Current Admins</div>
+        <div id="adminList">
+          <div class="empty-state"><div class="spinner" style="width:20px;height:20px;border-width:2px"></div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- User action modal -->
+<div class="modal-overlay hidden" id="userActionModal">
+  <div class="modal">
+    <h3 class="modal-title" id="userModalTitle">User Actions</h3>
+    <div id="userModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="document.getElementById('userActionModal').classList.add('hidden')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Override subscription modal -->
+<div class="modal-overlay hidden" id="overrideSubModal">
+  <div class="modal">
+    <h3 class="modal-title">Override Subscription</h3>
+    <input type="hidden" id="overrideUserId" />
+    <div class="form-group">
+      <label class="form-label">Plan</label>
+      <select class="form-control" id="overridePlan">
+        <option value="free">Free</option>
+        <option value="pro">Pro</option>
+        <option value="premium">Premium</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Status</label>
+      <select class="form-control" id="overrideStatus">
+        <option value="active">Active</option>
+        <option value="trialing">Trialing</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="none">None</option>
+      </select>
+    </div>
+    <div class="alert alert-warning" style="font-size:.8rem">This manually overrides the subscription without Stripe processing. Use for testing or support only.</div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="document.getElementById('overrideSubModal').classList.add('hidden')">Cancel</button>
+      <button class="btn btn-danger" onclick="applySubOverride()">Apply Override</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

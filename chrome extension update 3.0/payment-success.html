@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful - Binance Trade Executor Pro</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b0e11;
+      color: #eaecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      text-align: center;
+      max-width: 500px;
+    }
+    
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: #0ecb81;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 40px;
+    }
+    
+    h1 {
+      font-size: 28px;
+      margin-bottom: 12px;
+      color: #0ecb81;
+    }
+    
+    p {
+      color: #848e9c;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    
+    .features {
+      background: #1e2329;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    
+    .features h3 {
+      font-size: 14px;
+      color: #f0b90b;
+      margin-bottom: 12px;
+    }
+    
+    .features ul {
+      list-style: none;
+    }
+    
+    .features li {
+      padding: 8px 0;
+      color: #eaecef;
+      font-size: 14px;
+    }
+    
+    .features li::before {
+      content: "✓ ";
+      color: #0ecb81;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: #f0b90b;
+      color: #0b0e11;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    
+    .btn:hover {
+      filter: brightness(1.1);
+    }
+    
+    .loading {
+      display: none;
+    }
+    
+    .loading.show {
+      display: block;
+    }
+    
+    .loader {
+      width: 40px;
+      height: 40px;
+      border: 3px solid #2b3139;
+      border-top-color: #f0b90b;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="loading" id="loading">
+      <div class="loader"></div>
+      <p>Processing your payment...</p>
+    </div>
+    
+    <div class="success" id="success" style="display: none;">
+      <div class="success-icon">✓</div>
+      <h1>Payment Successful!</h1>
+      <p>Thank you for subscribing to Binance Trade Executor Pro. Your account has been upgraded and you now have access to all premium features.</p>
+      
+      <div class="features">
+        <h3>Your Premium Features:</h3>
+        <ul id="featuresList">
+          <li>Live trading access</li>
+          <li>Up to 5 saved accounts</li>
+          <li>Priority execution speed</li>
+          <li>Email support</li>
+        </ul>
+      </div>
+      
+      <button class="btn" id="closeBtn">Start Trading</button>
+    </div>
+    
+    <div class="error" id="error" style="display: none;">
+      <h1 style="color: #f6465d;">Payment Error</h1>
+      <p id="errorMessage">There was an issue processing your payment. Please try again or contact support.</p>
+      <button class="btn" id="retryBtn">Try Again</button>
+    </div>
+  </div>
+
+  <script>
+    (async function() {
+      const loading = document.getElementById('loading');
+      const success = document.getElementById('success');
+      const error = document.getElementById('error');
+      const featuresList = document.getElementById('featuresList');
+      const errorMessage = document.getElementById('errorMessage');
+      
+      loading.classList.add('show');
+      
+      // Get session ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const sessionId = urlParams.get('session_id');
+      
+      if (!sessionId) {
+        showError('No session ID found. Please try subscribing again.');
+        return;
+      }
+      
+      try {
+        // Process payment success
+        const response = await chrome.runtime.sendMessage({
+          action: 'processPaymentSuccess',
+          sessionId: sessionId
+        });
+        
+        if (response.success) {
+          showSuccess(response.plan);
+        } else {
+          showError(response.error || 'Payment processing failed');
+        }
+      } catch (err) {
+        // Fallback: Just show success and let user verify manually
+        showSuccess('pro');
+      }
+      
+      function showSuccess(plan) {
+        loading.classList.remove('show');
+        success.style.display = 'block';
+        
+        if (plan === 'premium') {
+          featuresList.innerHTML = `
+            <li>Everything in Pro plan</li>
+            <li>Multi-account trading</li>
+            <li>Execute on all accounts simultaneously</li>
+            <li>Priority support</li>
+          `;
+        }
+      }
+      
+      function showError(message) {
+        loading.classList.remove('show');
+        error.style.display = 'block';
+        errorMessage.textContent = message;
+      }
+      
+      document.getElementById('closeBtn').addEventListener('click', () => {
+        window.close();
+      });
+      
+      document.getElementById('retryBtn').addEventListener('click', () => {
+        window.close();
+      });
+    })();
+  </script>
+</body>
+</html>

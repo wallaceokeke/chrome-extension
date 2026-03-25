@@ -1,0 +1,32 @@
+{
+  "name": "proffy-backend",
+  "version": "1.0.0",
+  "description": "Backend server for Proffy Chrome Extension - Stripe & Firebase",
+  "main": "api/index.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "deploy": "vercel --prod",
+    "test:extension": "node --test --test-concurrency=1 tests/extension-api-routing.cjs",
+    "test:extension:matrix": "node tests/extension-matrix-stress.cjs",
+    "test:extension:stress": "node --test --test-concurrency=1 tests/trade-stress-suite.cjs",
+    "test:extension:config": "node --test --test-concurrency=1 tests/trade-config-matrix.cjs",
+    "test:extension:strategies": "node --test --test-concurrency=1 tests/strategy-fixtures-validate.cjs",
+    "test:extension:all": "node --test --test-concurrency=1 tests/extension-api-routing.cjs tests/binance-api.contract.cjs tests/binance-api-math.cjs tests/binance-api-mocked-flows.cjs tests/execute-trade-scenarios.cjs tests/validation-contract.cjs tests/trade-config-matrix.cjs tests/strategy-fixtures-validate.cjs tests/trade-stress-suite.cjs && node tests/extension-matrix-stress.cjs",
+    "test:e2e": "node tests/e2e/extension-playwright.cjs",
+    "test:e2e:smoke": "node tests/e2e/extension-smoke.cjs",
+    "test:live:api": "node tests/integration/live-api-readonly.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.3.1",
+    "express": "^4.18.0",
+    "firebase-admin": "^13.6.1",
+    "stripe": "^14.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

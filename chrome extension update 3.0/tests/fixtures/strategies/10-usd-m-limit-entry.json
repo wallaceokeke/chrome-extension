@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-03-24T12:09:00.000Z",
+  "extensionName": "Trade Executor Pro",
+  "strategyId": "usd-m-limit-entry",
+  "description": "USD-M: LIMIT order template with GTC — for pullback entries.",
+  "config": {
+    "marginMode": "ISOLATED",
+    "hedgeMode": true,
+    "marketType": "USD_FUTURES",
+    "orderType": "LIMIT",
+    "limitPrice": 95000,
+    "timeInForce": "GTC",
+    "symbol": "BTCUSDT",
+    "notional": 30,
+    "leverage": 12,
+    "slippage": 0.1,
+    "reduceOnly": false,
+    "stopLoss": {
+      "enabled": true,
+      "initialStopLossEnabled": true,
+      "initialStopLoss": { "type": "percentage", "value": 5 },
+      "goodTillCancel": true,
+      "reduceOnly": true,
+      "closeOnTrigger": false,
+      "levelsEnabled": false,
+      "levels": []
+    },
+    "trailingStop": {
+      "enabled": false,
+      "levels": [{ "activation": { "type": "percentage", "value": 1 }, "callback": { "type": "percentage", "value": 2 } }],
+      "breakevenProtection": { "enabled": false, "trigger": { "type": "percentage", "value": 4 } },
+      "feeProtection": { "enabled": false, "trigger": { "type": "percentage", "value": 0 }, "protectedPct": 0.15 }
+    },
+    "takeProfit": { "enabled": false, "levels": [{ "target": { "type": "percentage", "value": 6 }, "closePct": 100 }] }
+  }
+}

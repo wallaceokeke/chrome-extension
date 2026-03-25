@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profie</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <!-- Auth Screen (shown when not logged in) -->
+  <div class="auth-container" id="authContainer">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <svg width="52" height="52" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom:8px">
+          <rect width="36" height="36" rx="8" fill="#131E2E"/>
+          <path d="M18 4L30 10v8.5c0 6.2-5 12-12 13.5C11 30.5 6 24.7 6 18.5V10L18 4z" fill="#1F3048" stroke="#CCCFD4" stroke-width="0.8"/>
+          <rect x="10.5" y="21" width="2.5" height="5.5" rx="0.7" fill="#5C86A3"/>
+          <rect x="14.5" y="17.5" width="2.5" height="9" rx="0.7" fill="#5C86A3"/>
+          <rect x="18.5" y="13.5" width="2.5" height="13" rx="0.7" fill="#5C86A3"/>
+          <rect x="22.5" y="19" width="2.5" height="7.5" rx="0.7" fill="#5C86A3" opacity="0.7"/>
+        </svg>
+        <h1>Profie</h1>
+        <p class="auth-subtitle">Professional trade execution</p>
+      </div>
+
+      <!-- Login Form -->
+      <div class="auth-form" id="loginForm">
+        <h2>Welcome Back</h2>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" class="input-field" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" class="input-field" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <div class="auth-error hidden" id="loginError"></div>
+        <button class="btn btn-primary auth-btn" id="loginBtn">Sign In</button>
+        <div class="auth-links">
+          <a href="#" id="showRegister">Don't have an account? <strong>Sign Up</strong></a>
+          <a href="#" id="showForgotPassword">Forgot Password?</a>
+        </div>
+      </div>
+
+      <!-- Register Form -->
+      <div class="auth-form hidden" id="registerForm">
+        <h2>Create Account</h2>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="registerUsername" class="input-field" placeholder="Your display name" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="registerEmail" class="input-field" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="registerPassword" class="input-field" placeholder="Min 6 characters" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="registerConfirmPassword" class="input-field" placeholder="Repeat password" autocomplete="new-password">
+        </div>
+        <div class="auth-error hidden" id="registerError"></div>
+        <button class="btn btn-primary auth-btn" id="registerBtn">Create Account</button>
+        <div class="auth-links">
+          <a href="#" id="showLogin">Already have an account? <strong>Sign In</strong></a>
+        </div>
+      </div>
+
+      <!-- Forgot Password Form -->
+      <div class="auth-form hidden" id="forgotPasswordForm">
+        <h2>Reset Password</h2>
+        <p class="auth-info">Enter your email and we'll send you a reset link.</p>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="resetEmail" class="input-field" placeholder="you@example.com">
+        </div>
+        <div class="auth-error hidden" id="resetError"></div>
+        <div class="auth-success hidden" id="resetSuccess"></div>
+        <button class="btn btn-primary auth-btn" id="resetBtn">Send Reset Link</button>
+        <div class="auth-links">
+          <a href="#" id="backToLogin">Back to Sign In</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App (shown when logged in) -->
+  <div class="app-container hidden" id="appContainer">
+    <!-- Header with Tabs -->
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="8" fill="#131E2E"/>
+          <path d="M18 4L30 10v8.5c0 6.2-5 12-12 13.5C11 30.5 6 24.7 6 18.5V10L18 4z" fill="#1F3048" stroke="#CCCFD4" stroke-width="0.8"/>
+          <rect x="10.5" y="21" width="2.5" height="5.5" rx="0.7" fill="#5C86A3"/>
+          <rect x="14.5" y="17.5" width="2.5" height="9" rx="0.7" fill="#5C86A3"/>
+          <rect x="18.5" y="13.5" width="2.5" height="13" rx="0.7" fill="#5C86A3"/>
+          <rect x="22.5" y="19" width="2.5" height="7.5" rx="0.7" fill="#5C86A3" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="trade">Trade</button>
+        <button class="tab-btn" data-tab="accounts">Accounts</button>
+        <button class="tab-btn" data-tab="settings">Setup</button>
+      </div>
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Light / Dark Mode">🌙</button>
+        <button type="button" class="expand-header-btn hidden" id="expandHeaderBtn" title="Expand full panel">▼ Expand</button>
+        <button class="minimize-btn" id="minimizeBtn" title="Minimize">−</button>
+      </div>
+    </header>
+
+    <!-- Minimized View -->
+    <div class="minimized-view hidden" id="minimizedView">
+      <div class="quick-actions">
+        <button class="btn btn-long" id="quickBuyBtn">BUY / LONG</button>
+        <button class="btn btn-short" id="quickSellBtn">SELL / SHORT</button>
+        <button class="btn btn-close-all" id="quickCloseBtn">CLOSE ALL</button>
+      </div>
+      <button class="expand-btn" id="expandBtn">▼ Expand</button>
+    </div>
+
+    <!-- Trade Tab Content -->
+    <div class="tab-content active" id="tradeTab">
+      <div class="trade-panel">
+        <!-- Account Type Indicator -->
+        <div class="account-indicator" id="accountIndicator">
+          <span class="account-badge testnet">TESTNET</span>
+          <div class="connection-status" id="connectionStatus">
+            <span class="status-dot offline"></span>
+            <span class="status-text">Disconnected</span>
+          </div>
+        </div>
+
+        <!-- Toggle Switches Section -->
+        <div class="section toggles-section">
+          <div class="toggle-row futures-only-ctrl" id="futuresMarginHedgeRow">
+            <div class="toggle-group">
+              <label class="toggle-label">
+                <span>Margin Mode</span>
+                <span class="help-icon" data-tooltip="How margin is applied to a trade: Isolated limits risk to one trade; Cross uses all margin.">?</span>
+              </label>
+              <div class="toggle-switch">
+                <button class="toggle-option active" data-value="ISOLATED">Isolated</button>
+                <button class="toggle-option" data-value="CROSSED">Cross</button>
+              </div>
+              <input type="hidden" id="marginMode" value="ISOLATED">
+            </div>
+
+            <div class="toggle-group">
+              <label class="toggle-label">
+                <span>Position Mode</span>
+                <span class="help-icon" data-tooltip="Controls positions per pair: One-Way allows one trade; Hedge allows both long and short.">?</span>
+              </label>
+              <div class="toggle-switch">
+                <button class="toggle-option" data-value="false">One-Way</button>
+                <button class="toggle-option active" data-value="true">Hedge</button>
+              </div>
+              <input type="hidden" id="hedgeMode" value="true">
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-group full-width">
+              <label class="toggle-label">
+                <span>Market Type</span>
+                <span class="help-icon" data-tooltip="Shows the market used, such as Spot or Futures trading.">?</span>
+              </label>
+              <div class="toggle-switch triple">
+                <button class="toggle-option active" data-value="USD_FUTURES">USD-M Futures</button>
+                <button class="toggle-option" data-value="COIN_FUTURES">COIN-M Futures</button>
+                <button class="toggle-option" data-value="SPOT">Spot</button>
+              </div>
+              <input type="hidden" id="marketType" value="USD_FUTURES">
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="toggle-group full-width">
+              <label class="toggle-label">
+                <span>Order Type</span>
+                <span class="help-icon" data-tooltip="Defines how the order executes: Market (instant) or Limit (price you choose).">?</span>
+              </label>
+              <div class="toggle-switch">
+                <button class="toggle-option active" data-value="MARKET">Market Order</button>
+                <button class="toggle-option" data-value="LIMIT">Limit Order</button>
+              </div>
+              <input type="hidden" id="orderType" value="MARKET">
+            </div>
+          </div>
+
+          <!-- Limit Order Price (shown only for limit orders) -->
+          <div class="toggle-row hidden" id="limitPriceRow">
+            <div class="form-group full-width">
+              <label>
+                Limit Price
+                <span class="help-icon" data-tooltip="Your order sits on the book at this price until filled or cancelled. Set price BELOW market for a BUY, or ABOVE market for a SELL. If set at/near market price, Binance may fill it immediately.">?</span>
+              </label>
+              <input type="number" id="limitPrice" class="input-field" placeholder="Enter limit price" step="0.00000001">
+              <div class="error-message" id="limitPriceError"></div>
+            </div>
+            <div class="form-group full-width">
+              <label>
+                Time in Force
+                <span class="help-icon" data-tooltip="GTC: stays until filled or cancelled. GTX: post-only (rejects if would fill immediately). GTC is recommended.">?</span>
+              </label>
+              <select id="limitTimeInForce" class="input-field">
+                <option value="GTC" selected>GTC - Good Till Cancel</option>
+                <option value="GTX">GTX - Post Only (maker only)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Symbol & Basic Params -->
+        <div class="section basic-params-section">
+          <div class="basic-params-grid">
+            <div class="form-group bp-symbol">
+              <label>
+                Symbol
+                <span class="help-icon" data-tooltip="The trading pair being traded, such as BTCUSDT.">?</span>
+              </label>
+              <input type="text" id="symbol" class="input-field" placeholder="BTCUSDT" value="BTCUSDT" autocomplete="off">
+              <div id="symbolSuggestions" class="symbol-suggestions hidden"></div>
+              <div class="error-message" id="symbolError"></div>
+            </div>
+
+            <div class="form-group bp-notional">
+              <label>
+                Notional (USDT)
+                <span class="help-icon" data-tooltip="Total value of the position in USDT, including the effect of leverage.">?</span>
+              </label>
+              <input type="number" id="notional" class="input-field" placeholder="25" value="25" min="5" step="0.00000001">
+              <div class="margin-display" id="marginDisplay">
+                <span class="margin-label">Margin:</span>
+                <strong id="marginAmount">$2.50</strong>
+              </div>
+              <div class="error-message" id="notionalError"></div>
+            </div>
+
+            <div class="form-group bp-leverage futures-only-ctrl">
+              <label>
+                Leverage
+                <span class="help-icon" data-tooltip="Max leverage is set by Binance per symbol and bracket. The exchange caps or rejects what you request — not an app or country limit.">?</span>
+              </label>
+              <input type="number" id="leverage" class="input-field" placeholder="10" value="10" min="1" max="125" step="1">
+              <div class="error-message" id="leverageError"></div>
+            </div>
+
+            <div class="form-group bp-slippage futures-only-ctrl">
+              <label>
+                Slippage %
+                <span class="help-icon" data-tooltip="Maximum price difference allowed between expected and executed trade price.">?</span>
+              </label>
+              <input type="number" id="slippage" class="input-field" placeholder="0.1" value="0.1" min="0" max="5" step="0.1">
+            </div>
+
+            <div class="liquidation-display bp-liquidation futures-only-ctrl" id="liquidationDisplay">
+              <span class="liquidation-icon">⚠️</span>
+              <span class="liquidation-text">Liquidation: <strong id="liquidationPct">10%</strong></span>
+              <span class="help-icon small" data-tooltip="Liquidation happens when losses are too big and the exchange automatically closes your position. Formula: 100% ÷ Leverage = Liquidation %">?</span>
+            </div>
+
+            <label class="checkbox-label reduce-only-inline bp-reduce-only futures-only-ctrl">
+              <input type="checkbox" id="reduceOnly">
+              <span>Reduce Only</span>
+              <span class="help-icon" data-tooltip="Ensures an order only reduces or closes a position, never opens a new one.">?</span>
+            </label>
+          </div>
+
+        </div>
+
+        <!-- Collapsible Stop Loss Section -->
+        <div class="section collapsible">
+          <div class="section-header" data-collapse="stopLossContent">
+            <h3>
+              <span class="collapse-icon">▼</span>
+              Stop Loss Configuration
+              <span class="help-icon" data-tooltip="Rules that control how stop loss orders trigger and close positions.">?</span>
+            </h3>
+            <label class="checkbox-label inline stop-loss-enable-wrap">
+              <input type="checkbox" id="enableStopLoss" checked class="enable-feature-checkbox">
+              <span>Enable</span>
+            </label>
+          </div>
+          
+          <div class="section-content collapsed" id="stopLossContent">
+            <!-- Stop Loss Settings -->
+            <div class="subsection stop-loss-settings">
+              <h4>Stop Loss Settings</h4>
+              <div class="form-row checkboxes">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="goodTillCancel" checked>
+                  <span>Good Till Cancel (GTC)</span>
+                  <span class="help-icon" data-tooltip="Order remains active until filled or manually cancelled.">?</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="reduceOnlyStop" checked>
+                  <span>Reduce Only</span>
+                  <span class="help-icon" data-tooltip="Ensures the order only reduces or closes an existing position.">?</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="closeOnTrigger">
+                  <span>Close on Trigger</span>
+                  <span class="help-icon" data-tooltip="Closes the entire position immediately when the trigger price is hit.">?</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 1. Initial Stop Loss -->
+            <div class="subsection initial-stop-loss-section">
+              <div class="subsection-header">
+                <h4>
+                  Initial Stop Loss
+                  <span class="help-icon" data-tooltip="The first stop loss level is set when the trade is opened.">?</span>
+                </h4>
+                <label class="checkbox-label inline">
+                  <input type="checkbox" id="enableInitialStopLoss" checked>
+                  <span>Enable</span>
+                </label>
+              </div>
+              <div class="initial-stop-loss-content" id="initialStopLossContent">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label id="initialStopLossLabel">
+                      Stop Loss % (PNL ROI%)
+                      <span class="help-icon" data-tooltip="Stop loss percentage based on PNL ROI. Divided by leverage for actual price movement.">?</span>
+                    </label>
+                    <input type="number" id="initialStopLoss" class="input-field" placeholder="4" value="4" min="0.1" max="100" step="0.1" data-input-type="percentage">
+                    <div class="leverage-calc" id="initialStopCalc"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Break Even -->
+            <div class="subsection breakeven-section">
+              <div class="subsection-header">
+                <h4>
+                  Break Even
+                  <span class="help-icon" data-tooltip="Moves stop loss to entry price after a set profit level is reached.">?</span>
+                </h4>
+                <label class="checkbox-label inline">
+                  <input type="checkbox" id="breakevenProtection">
+                  <span>Enable</span>
+                </label>
+              </div>
+              <div class="protection-fields hidden" id="breakevenFields">
+                <div class="form-group">
+                  <label id="breakevenTriggerLabel">Trigger Profit % (PNL ROI%)</label>
+                  <input type="number" id="breakevenTrigger" class="input-field" placeholder="4" value="4" min="0.05" step="0.01" data-input-type="percentage">
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Fee Protection -->
+            <div class="subsection fee-protection-section">
+              <div class="subsection-header">
+                <h4>
+                  Fee Protection
+                  <span class="help-icon" data-tooltip="Prevents trades from closing below entry after fees are applied.">?</span>
+                </h4>
+                <label class="checkbox-label inline">
+                  <input type="checkbox" id="feeProtection">
+                  <span>Enable</span>
+                </label>
+              </div>
+              <div class="protection-fields hidden" id="feeProtectionFields">
+                <label id="feeProtectionTriggerLabel">
+                  Trigger Profit (ROI %)
+                  <span class="help-icon" data-tooltip="Triggers after price moves a set percentage.">?</span>
+                </label>
+                <input type="number" id="feeProtectionTrigger" class="input-field" step="0.1" min="0.2" placeholder="e.g., 0.5" data-input-type="percentage">
+                
+                <div class="leverage-calc" id="feeCalc">
+                  <div class="calc-line">Fee Protection Stop Loss: 0.15% above entry (locks profit)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Market Stop Levels -->
+            <div class="subsection market-stop-levels-section">
+              <div class="subsection-header">
+                <h4>
+                  Market Stop Levels (Max 3)
+                  <span class="help-icon" data-tooltip="3 Levels of Predefined stop levels that close trades automatically at market price.">?</span>
+                </h4>
+                <label class="checkbox-label inline">
+                  <input type="checkbox" id="enableMarketStopLevels">
+                  <span>Enable</span>
+                </label>
+              </div>
+              <div class="market-stop-levels-content hidden" id="marketStopLevelsContent">
+                <div id="marketStopLevels">
+                  <!-- Level 1 -->
+                  <div class="stop-level" data-level="1">
+                    <div class="level-header">
+                      <span>Level 1</span>
+                      <button class="remove-level-btn hidden" data-remove="1">×</button>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label class="market-stop-trigger-label">Trigger Profit %</label>
+                        <input type="number" class="input-field trigger-pct" placeholder="2" value="2" min="0.5" step="0.1" data-input-type="percentage">
+                      </div>
+                      <div class="form-group">
+                        <label class="market-stop-newstop-label">New Stop Loss %</label>
+                        <input type="number" class="input-field new-stop-pct" placeholder="3" value="3" min="0.1" step="0.1" data-input-type="percentage">
+                      </div>
+                    </div>
+                    <div class="leverage-calc stop-calc"></div>
+                  </div>
+                </div>
+                <button class="add-level-btn" id="addMarketStopLevel">+ Add Level (Max 3)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Collapsible Trailing Stop Section -->
+        <div class="section collapsible">
+          <div class="section-header" data-collapse="trailingStopContent">
+            <h3>
+              <span class="collapse-icon">▼</span>
+              Trailing Stop Loss (Max 3 Levels)
+              <span class="help-icon" data-tooltip="A moving stop loss that follows price as it moves in your favor.">?</span>
+            </h3>
+            <label class="checkbox-label inline">
+              <input type="checkbox" id="enableTrailingStop">
+              <span>Enable</span>
+            </label>
+          </div>
+          
+          <div class="section-content collapsed" id="trailingStopContent">
+            <div class="subsection">
+              <h4>Trailing Stop Levels</h4>
+              
+              <div id="trailingStopLevels">
+                <!-- Level 1 -->
+                <div class="trailing-level" data-level="1">
+                  <div class="level-header">
+                    <span>Level 1</span>
+                    <button class="remove-level-btn hidden" data-remove="1">×</button>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label class="trailing-activation-label">
+                        Activation Profit % (PNL ROI%)
+                        <span class="help-icon" data-tooltip="Profit level that must be reached before trailing stop activates. Min 0.1% (Binance does not support 0%).">?</span>
+                      </label>
+                      <input type="number" class="input-field profit-pct" placeholder="0.1 (min)" value="3" min="0.1" step="0.1" data-input-type="percentage">
+                      <div class="leverage-calc profit-calc"></div>
+                    </div>
+                    <div class="form-group">
+                      <label class="trailing-callback-label">
+                        Callback Rate %
+                        <span class="help-icon" data-tooltip="Price based percent the price can move from the peak before a trailing stop triggers.">?</span>
+                      </label>
+                      <input type="number" class="input-field callback-rate" placeholder="0.2" value="0.2" min="0.1" max="5" step="0.1" data-input-type="percentage">
+                      <div class="error-message callback-error"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button class="add-level-btn" id="addTrailingLevel">+ Add Level</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Take Profit Section -->
+        <div class="section collapsible">
+          <div class="section-header" data-collapse="takeProfitContent">
+            <h3>
+              <span class="collapse-icon">▼</span>
+              Take Profit (Max 3 Levels)
+              <span class="help-icon" data-tooltip="Automatically closes a trade when a target profit price is reached.">?</span>
+            </h3>
+            <label class="checkbox-label inline">
+              <input type="checkbox" id="enableTakeProfit">
+              <span>Enable</span>
+            </label>
+          </div>
+          
+          <div class="section-content collapsed" id="takeProfitContent">
+            <div class="tp-total-display" id="tpTotalDisplay">
+              <span>Total Close: <strong id="tpTotalPct">100%</strong></span>
+              <span class="tp-status" id="tpStatus">✓</span>
+            </div>
+            
+            <div id="takeProfitLevels">
+              <div class="tp-level" data-level="1">
+                <div class="level-header">
+                  <span>Take Profit 1</span>
+                  <button class="remove-level-btn hidden" data-remove="1">×</button>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="tp-target-label">Target Profit % (PNL ROI%)</label>
+                    <input type="number" class="input-field tp-target" placeholder="5" value="5" min="0.1" step="0.1" data-input-type="percentage">
+                    <div class="leverage-calc tp-calc"></div>
+                  </div>
+                  <div class="form-group">
+                    <label>Close %<span class="help-icon" data-tooltip="Percentage of position closed at Take Profit Trigger">?</span></label>
+                    <input type="number" class="input-field tp-close-pct" placeholder="100" value="100" min="1" max="100" step="1">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button class="add-level-btn" id="addTakeProfitLevel">+ Add Level (Max 3)</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="btn btn-long" id="buyLongBtn">
+            <span class="btn-icon">▲</span>
+            BUY / LONG
+          </button>
+          <button class="btn btn-short" id="sellShortBtn">
+            <span class="btn-icon">▼</span>
+            SELL / SHORT
+          </button>
+        </div>
+        
+        <!-- Close Limit Orders Buttons (reduce-only intent: cancel resting orders for that side) -->
+        <div class="action-buttons secondary">
+          <button class="btn btn-close-limit-long" id="closeLimitLongBtn">
+            <span class="btn-icon">✕</span>
+            <span class="close-limit-label-long">Cancel LONG limits</span>
+          </button>
+          <button class="btn btn-close-limit-short" id="closeLimitShortBtn">
+            <span class="btn-icon">✕</span>
+            <span class="close-limit-label-short">Cancel SHORT limits</span>
+          </button>
+        </div>
+
+        <!-- Spot: exit base asset to USDT (full free balance sell) -->
+        <div class="action-buttons secondary hidden" id="spotExitRow">
+          <button type="button" class="btn btn-secondary" id="spotSellToUsdtBtn" title="Market-sell your full free balance of this pair's base coin">
+            Sell coin → USDT (all)
+          </button>
+        </div>
+        
+        <div class="action-buttons secondary">
+          <button class="btn btn-close-all" id="closeAllBtn">Close ALL (Positions, Orders & Stops)</button>
+        </div>
+        
+        <!-- Import/Export Configuration -->
+        <div class="config-io-section">
+          <div class="config-io-buttons">
+            <button class="btn btn-config-io" id="exportConfigBtn">
+              <span class="btn-icon">📤</span> Export Config
+            </button>
+            <button class="btn btn-config-io" id="importConfigBtn">
+              <span class="btn-icon">📥</span> Import Config
+            </button>
+            <input type="file" id="importConfigFile" accept=".json" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Logout Section -->
+        <div class="logout-section">
+          <button class="btn btn-logout" id="tradeLogoutBtn">
+            <span class="btn-icon">🚪</span> Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accounts Tab Content -->
+    <div class="tab-content" id="accountsTab">
+      <div class="accounts-panel">
+        <!-- Active Profile Info -->
+        <div class="section">
+          <h3>Trading Profiles</h3>
+          <p class="section-info">Your saved Binance API profiles. Manage profiles in the web dashboard.</p>
+          
+          <!-- Subscription Badge -->
+          <div class="plan-indicator" id="planIndicator">
+            <span class="plan-badge free" id="currentPlanBadge">Free Plan</span>
+            <span class="plan-detail" id="planDetail">Paper trading only</span>
+          </div>
+
+          <!-- Profiles List -->
+          <div class="profiles-list" id="profilesList">
+            <!-- Populated by JS -->
+            <div class="empty-profiles">
+              <p>No profiles yet. Add profiles from the Setup tab or web dashboard.</p>
+            </div>
+          </div>
+
+          <!-- Manage in Dashboard Button -->
+          <div class="dashboard-link-section">
+            <button class="btn btn-secondary btn-full" id="openDashboardBtn">
+              <span style="margin-right:6px">🌐</span> Manage Profiles in Dashboard
+            </button>
+            <button class="btn btn-primary btn-full" id="refreshProfilesBtn" style="margin-top:8px">
+              <span style="margin-right:6px">🔄</span> Refresh Profiles
+            </button>
+          </div>
+        </div>
+
+        <!-- Multi-Account Selection (Premium) -->
+        <div class="section" id="multiAccountSection">
+          <h3>Active Accounts for Trading</h3>
+          <p class="section-info" id="accountSelectionInfo">Select which profile(s) to use for trade execution.</p>
+          <div class="active-accounts-list" id="activeAccountsList">
+            <!-- Populated by JS -->
+          </div>
+          <div class="multi-account-upgrade hidden" id="multiAccountUpgrade">
+            <p>Upgrade to <strong>Premium</strong> to execute trades on up to 5 accounts simultaneously.</p>
+            <button class="btn btn-primary" id="upgradeMultiBtn">Upgrade to Premium - $79/mo</button>
+          </div>
+        </div>
+
+        <!-- Live Trading Disclaimer -->
+        <div class="section hidden" id="liveDisclaimerSection">
+          <div class="disclaimer-box">
+            <h4>⚠️ Live Trading Risk Disclaimer</h4>
+            <p class="disclaimer-text">I understand that trading cryptocurrency involves substantial risk of loss. I acknowledge that Proffy is not liable for any financial losses, failed executions, or market movements. I accept full responsibility for my trading decisions.</p>
+            <label class="checkbox-label disclaimer-checkbox">
+              <input type="checkbox" id="acceptDisclaimerAccounts">
+              <span>I have read and understand the above disclaimer</span>
+            </label>
+            <button class="btn btn-danger" id="acceptRiskBtnAccounts" disabled>Accept Risk & Enable Live Trading</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Tab Content -->
+    <div class="tab-content" id="settingsTab">
+      <div class="settings-panel">
+        <!-- Account Connection Section -->
+        <div class="section">
+          <h3>API Connection</h3>
+          
+          <!-- Account Toggle -->
+          <div class="account-toggle">
+            <div class="toggle-switch large">
+              <button class="toggle-option active" data-value="testnet" id="testnetToggle">Paper Trading</button>
+              <button class="toggle-option" data-value="live" id="liveToggle">
+                Live Trading
+                <span class="premium-badge">PRO</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Disclaimer (shown for live trading) -->
+          <div class="disclaimer hidden" id="liveDisclaimer">
+            <div class="disclaimer-box">
+              <h4>⚠️ Live Trading Risk Disclaimer</h4>
+              <p class="disclaimer-text">I understand that trading cryptocurrency involves substantial risk of loss. I acknowledge that Proffy is not liable for any financial losses, failed executions, or market movements. I accept full responsibility for my trading decisions and confirm that I am legally permitted to trade in my jurisdiction.</p>
+              <label class="checkbox-label disclaimer-checkbox">
+                <input type="checkbox" id="acceptDisclaimer">
+                <span>I have read and understand the above disclaimer</span>
+              </label>
+              <button class="btn btn-danger" id="acceptRiskBtn" disabled>Accept Risk & Enable Live Trading</button>
+            </div>
+          </div>
+
+          <!-- Add Profile Form -->
+          <div class="profile-form-section">
+            <h4>Add New Profile</h4>
+            <div class="form-group">
+              <label>Profile Name</label>
+              <input type="text" id="setupProfileName" class="input-field" placeholder="e.g., Main Account, Scalping Bot" maxlength="30">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Account Type</label>
+                <div class="toggle-switch">
+                  <button class="toggle-option active" data-value="testnet" id="setupProfileTestnetBtn">Testnet</button>
+                  <button class="toggle-option" data-value="live" id="setupProfileLiveBtn">
+                    Live
+                    <span class="premium-badge">PRO</span>
+                  </button>
+                </div>
+                <input type="hidden" id="setupProfileType" value="testnet">
+              </div>
+            </div>
+            <!-- IP Whitelist Instructions -->
+            <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:11.5px;line-height:1.6;color:var(--text-secondary,#94a3b8)">
+              <div style="font-weight:700;color:var(--text-primary,#e2e8f0);margin-bottom:4px">⚡ Important: Whitelist Your IP</div>
+              <div>Before using your API keys, add your IP to Binance's whitelist:</div>
+              <ol style="margin:4px 0 0 16px;padding:0">
+                <li>Open a terminal and run: <code style="background:rgba(255,255,255,0.06);padding:1px 5px;border-radius:3px;font-size:11px">curl ifconfig.me</code><br>
+                  <span style="opacity:0.7">or search <strong>"what is my IP"</strong> in your browser</span></li>
+                <li>Copy your IP address</li>
+                <li>Go to <strong>Binance → API Management → Edit → IP Access</strong></li>
+                <li>Add your IP address to the whitelist</li>
+              </ol>
+            </div>
+
+            <div class="form-group">
+              <label>API Key</label>
+              <div class="input-with-toggle">
+                <input type="password" id="setupProfileApiKey" class="input-field" placeholder="Enter your Binance API Key">
+                <button class="toggle-visibility" data-target="setupProfileApiKey">👁</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Secret Key</label>
+              <div class="input-with-toggle">
+                <input type="password" id="setupProfileSecretKey" class="input-field" placeholder="Enter your Binance Secret Key">
+                <button class="toggle-visibility" data-target="setupProfileSecretKey">👁</button>
+              </div>
+            </div>
+            <div class="profile-form-actions">
+              <button class="btn btn-secondary" id="setupTestConnectionBtn">Test Connection</button>
+              <button class="btn btn-primary" id="setupSaveProfileBtn" disabled>Save Profile</button>
+            </div>
+            <div id="setupConnectionTestResult" class="hidden" style="margin-top:8px;padding:8px;border-radius:6px;font-size:12px;"></div>
+            <div id="setupSaveHint" class="save-hint">⚠ You must test the connection before saving</div>
+            <div class="profile-error hidden" id="setupProfileError"></div>
+            <div class="profile-success hidden" id="setupProfileSuccess"></div>
+          </div>
+
+          <!-- Saved Profiles Summary -->
+          <div class="saved-profiles-summary">
+            <h4>Saved Profiles <span class="profile-count" id="setupProfileCount">(0/5)</span></h4>
+            <div class="profiles-mini-list" id="setupProfilesList">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Subscription Section -->
+        <div class="section" id="subscriptionSection">
+          <h3>Subscription</h3>
+          <div class="subscription-status" id="subscriptionStatus">
+            <div class="plan-badge free">Free Plan</div>
+            <p>You are on the free plan. Upgrade to access live trading.</p>
+          </div>
+          <div class="subscription-plans">
+            <div class="plan-card">
+              <h4>Pro</h4>
+              <div class="price">$29<span>/month</span></div>
+              <ul>
+                <li>✓ 1 Binance Live Account</li>
+                <li>✓ Real trading access</li>
+                <li>✓ Stores up to 5 API keys</li>
+                <li>✓ Toggle paper/live</li>
+                <li>✓ All stop-loss features</li>
+                <li>✓ Email support</li>
+              </ul>
+              <button class="btn btn-primary" id="subscribeMonthly">Subscribe to Pro</button>
+            </div>
+            <div class="plan-card featured">
+              <div class="popular-badge">Best Value</div>
+              <h4>Premium</h4>
+              <div class="price">$79<span>/month</span></div>
+              <ul>
+                <li>✓ 5 Binance Live Accounts</li>
+                <li>✓ Simultaneous execution</li>
+                <li>✓ Everything in Pro</li>
+                <li>✓ Multi-account trading</li>
+                <li>✓ Priority support</li>
+              </ul>
+              <button class="btn btn-primary" id="subscribePremium">Subscribe to Premium</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="section instructions">
+          <h3>Setup Instructions</h3>
+          
+          <div class="instruction-tabs">
+            <button class="instruction-tab active" data-instruction="paper">Paper Trading</button>
+            <button class="instruction-tab" data-instruction="live">Live Trading</button>
+            <button class="instruction-tab" data-instruction="params">Parameters</button>
+          </div>
+
+          <div class="instruction-content active" id="paperInstructions">
+            <h4>Binance Testnet Setup</h4>
+            <ol>
+              <li>Go to <a href="https://testnet.binancefuture.com" target="_blank">testnet.binancefuture.com</a></li>
+              <li>Click "Log In with GitHub" or register a new account</li>
+              <li>Navigate to API Management in your account settings</li>
+              <li>Create a new API key</li>
+              <li>Copy your API Key and Secret Key</li>
+              <li>Paste them in the fields above and click "Save & Connect"</li>
+            </ol>
+            <div class="note">
+              <strong>Note:</strong> Testnet provides virtual funds for practice trading. No real money is involved.
+            </div>
+          </div>
+
+          <div class="instruction-content" id="liveInstructions">
+            <h4>Live Trading Setup (Pro Required)</h4>
+            <ol>
+              <li>Log in to your Binance account at <a href="https://www.binance.com" target="_blank">binance.com</a></li>
+              <li>Go to Profile → API Management</li>
+              <li>Create a new API key with a label</li>
+              <li>Complete 2FA verification</li>
+              <li><strong>Important:</strong> Enable "Enable Futures" permission</li>
+              <li>Optionally restrict to your IP address for security</li>
+              <li>Copy your API Key and Secret Key</li>
+              <li>Accept the risk disclaimer and paste your keys above</li>
+            </ol>
+            <div class="warning">
+              <strong>⚠️ Security Tips:</strong>
+              <ul>
+                <li>Never share your API keys with anyone</li>
+                <li>Enable IP restriction when possible</li>
+                <li>Only enable necessary permissions</li>
+                <li>Regularly rotate your API keys</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="instruction-content" id="paramsInstructions">
+            <h4>Parameter Definitions & Leverage Rules</h4>
+            
+            <div class="param-definition highlight">
+              <h5>⚠️ Important Leverage Constraints</h5>
+              <p><strong>1. Stop Loss:</strong> Stop loss % is DIVIDED by leverage for price movement.</p>
+              <p>Example: 4% stop loss with 10x leverage = 0.4% price movement from entry.</p>
+              <p>At $75,000 entry: Stop at $74,700 (LONG) or $75,300 (SHORT)</p>
+              
+              <p><strong>2. Callback Rate:</strong> Price-based, NOT affected by leverage.</p>
+              <p>Example: 2% callback = price must move 2% from the peak.</p>
+              
+              <p><strong>3. Fee Impact:</strong> Fee % is MULTIPLIED by leverage.</p>
+              <p>Example: ~ 0.1% base fee × 10x leverage = 1% effective fee on account.</p>
+              
+              <p style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(240,185,11,0.3)"><strong>MATH - Initial Stop Loss:</strong></p>
+              <p>LONG Stop Loss = Entry × [1 - (SL% ÷ Leverage)]</p>
+              <p>SHORT Stop Loss = Entry × [1 + (SL% ÷ Leverage)]</p>
+            </div>
+            
+            <div class="param-definition">
+              <h5>Margin Mode</h5>
+              <p>Margin Mode lets you choose how your borrowed funds and risk are managed when trading with leverage.</p>
+              <p><strong>Isolated Margin:</strong> Only the funds in that trade are at risk. Loss is limited to position margin.</p>
+              <p><strong>Cross Margin:</strong> All your available margin balance helps support the trade. Higher capital efficiency but higher risk.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Position Mode</h5>
+              <p>Position Mode decides how many positions you can hold on the same trading pair.</p>
+              <p><strong>One-Way Mode:</strong> You can only have one position (either buy or sell) per symbol.</p>
+              <p><strong>Hedge Mode:</strong> You can hold both a buy and a sell position at the same time on the same asset.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Market Type</h5>
+              <p>Market Type shows which market you are trading in.</p>
+              <p><strong>Spot Market:</strong> You buy Bitcoin and own it.</p>
+              <p><strong>Futures Market:</strong> You trade Bitcoin contracts without owning the actual Bitcoin.</p>
+              <p><strong>USD-M Futures:</strong> Futures contracts priced and settled in USDT or USDC.</p>
+              <p><strong>COIN-M Futures:</strong> Futures contracts priced in USD but settled in the cryptocurrency itself.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Order Type</h5>
+              <p>Order Type tells the exchange how you want your trade to be placed.</p>
+              <p><strong>Market Order:</strong> Buy or sell immediately at the current price.</p>
+              <p><strong>Limit Order:</strong> Buy or sell only at a price you choose.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Symbol</h5>
+              <p>Symbol is the trading pair you are buying or selling.</p>
+              <p>Example: BTCUSDT means you are trading Bitcoin (BTC) against Tether (USDT).</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Notional (USDT)</h5>
+              <p>Notional is the total value of your position, shown in USDT.</p>
+              <p>Example: If you open a trade worth $1,000 USDT, the notional value of that position is 1,000 USDT, even if you used leverage.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Leverage</h5>
+              <p>Leverage lets you trade with more money than you actually have by borrowing funds.</p>
+              <p>Example: 10× leverage lets you open a Notional position of $1,000 while risking only a margin of $100.00.</p>
+              <p><strong>Binance Limits:</strong> 1x-125x depending on symbol and position size.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Slippage %</h5>
+              <p>Slippage % shows how much the final trade price can differ from the price you expected.</p>
+              <p>Example: If you allow 1% slippage and expect to buy at $100, the order can execute anywhere up to $101.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Liquidation</h5>
+              <p>Liquidation happens when your losses are too big and the exchange automatically closes your position to prevent further loss.</p>
+              <p>Example: If your trade moves strongly against you, Binance will liquidate the position and close it for you.</p>
+              <p><strong>Formula:</strong> 100% ÷ Leverage = Liquidation %</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Reduce Only</h5>
+              <p>Reduce Only ensures an order can only decrease or close an existing position, not open a new one.</p>
+              <p>Example: If you already have a buy position and place a Reduce Only sell order, it will only reduce or close that position and won't open a new sell trade.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Stop Loss Configuration</h5>
+              <p>Stop Loss Configuration lets you set rules for when a position should automatically close to limit losses. This includes an Initial Stop and/or Level 1, Level 2, and Level 3.</p>
+              <p><strong>Good Till Cancel (GTC):</strong> Order remains active until manually cancelled or filled.</p>
+              <p><strong>Reduce Only:</strong> Stop loss will only reduce your position, never increase it.</p>
+              <p><strong>Close on Trigger:</strong> Immediately close the entire position at market price when triggered.</p>
+              <p>Example: If you buy at $100 and set an Initial Stop Loss at 5%, the trade will automatically close out at $95.00.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Market Stop Loss</h5>
+              <p>A Market Stop Loss automatically closes your trade at the best available price when your stop level is hit.</p>
+              <p>Example: You buy at $100. You set a Market Stop Loss at $95. When the price reaches $95, the trade closes immediately to limit your loss.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Trailing Stop Loss</h5>
+              <p>Trailing Stop Loss is a dynamic moving stop loss that follows the price when it goes in your favor.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Activation Profit % (PNL ROI%)</h5>
+              <p>Activation Profit % is the profit level that must be reached before a trailing stop activates, based on your PNL ROI%.</p>
+              <p><strong>Example:</strong> If you set activation at +5% ROI, the trailing stop will only activate after your position reaches 5% profit.</p>
+              <p><strong>Immediate Activation:</strong> Set to 0 or 0.0 to start the trailing stop immediately when the trade opens (no profit activation required).</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Callback Rate %</h5>
+              <p>Callback Rate % sets how far the price can move against you before a trailing stop triggers.</p>
+              <p>Example: If the price rises to $100 and you set a 2% callback rate, the trade will close if price drops 2% from its highest point (to $98).</p>
+              <p><strong>Binance Requirement:</strong> Must be in 0.1% increments (e.g., 0.1%, 0.2%, 0.3%... not 0.15%).</p>
+              <p><strong>Range:</strong> 0.1% to 5.0%</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Breakeven Protection</h5>
+              <p><strong>Description:</strong><br>Breakeven Protection automatically moves your stop loss to your entry price once you reach a certain profit ROI%.</p>
+              <p><strong>Example:</strong><br>If you enter at $100 and price rises enough to activate breakeven, your stop loss moves to $100, so you only risk the fees on the trade.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Fee Protection</h5>
+              <p>Fee Protection helps ensure your trade doesn't close at a loss after fees, even if the price barely moves.</p>
+              <p>Example: If your entry is $100 and fees would cost $0.10, Fee Protection makes sure the trade closes above $100.10 so fees are covered. Fees are assumed to be 0.1% for taker fees for the entire trade.</p>
+            </div>
+
+            <div class="param-definition">
+              <h5>Take Profit</h5>
+              <p>Take Profit automatically closes your trade when a target profit price is reached.</p>
+              <p>Example: If you buy at $100 and set a take profit at $110, the position will close automatically when price hits $110.</p>
+            </div>
+
+            <div class="param-definition disclaimer-note">
+              <h5>⚠️ Disclaimer</h5>
+              <p>The definitions below describe how Profie interacts with Binance for informational purposes only and are not legal, financial, or technical advice. They do not replace Binance's official documentation, terms of service, or policies. Binance's features and rules may change; if any discrepancy exists, Binance's official resources govern. For assistance, contact Binance customer support. Use Profie at your own risk. All trades occur in real time; stop-loss and activation values are intended to be as accurate as possible. For further details, consult Binance's official documentation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+      <div class="loader"></div>
+      <span>Executing...</span>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+  </div>
+
+  <script src="js/crypto.js"></script>
+  <script src="js/firebase-auth.js"></script>
+  <script src="js/api-client.js"></script>
+  <script src="js/binance-api.js"></script>
+  <script src="js/websocket.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/position-monitor.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>

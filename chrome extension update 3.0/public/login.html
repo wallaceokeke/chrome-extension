@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Profie — Professional trade execution platform. Secure login portal." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Login — Profie</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .auth-card { max-width: 400px; }
+    .forgot-link { font-size: 0.78rem; }
+    .auth-bottom { text-align: center; font-size: 0.82rem; color: var(--text-muted); margin-top: 20px; }
+    .auth-bottom a { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+<div class="loading-overlay" id="pageLoader">
+  <div class="spinner"></div>
+  <span style="color:var(--text-muted);font-size:.85rem">Loading…</span>
+</div>
+
+<div class="auth-page">
+  <div class="auth-card">
+
+    <!-- Logo -->
+    <div class="auth-logo">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <rect width="36" height="36" rx="9" fill="#131E2E"/>
+        <path d="M18 4L30 10v8.5c0 6.2-5 12-12 13.5C11 30.5 6 24.7 6 18.5V10L18 4z" fill="#1F3048" stroke="#CCCFD4" stroke-width="0.8"/>
+        <rect x="10.5" y="21" width="2.5" height="5.5" rx="0.7" fill="#5C86A3"/>
+        <rect x="14.5" y="17.5" width="2.5" height="9" rx="0.7" fill="#5C86A3"/>
+        <rect x="18.5" y="13.5" width="2.5" height="13" rx="0.7" fill="#5C86A3"/>
+        <rect x="22.5" y="19" width="2.5" height="7.5" rx="0.7" fill="#5C86A3" opacity="0.7"/>
+      </svg>
+      <span class="auth-logo-text">Profie</span>
+    </div>
+
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Sign in to your Profie dashboard</p>
+
+    <!-- Security Notice -->
+    <div style="background:rgba(92,134,163,0.1);border:1px solid rgba(92,134,163,0.3);border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:0.78rem;color:var(--text-muted)">
+      🔒 <strong>Security Notice:</strong> This is the official Profie login. Never share your credentials. We will never ask for your password via email.
+    </div>
+
+    <!-- Alert -->
+    <div id="alertBox" class="alert alert-danger" style="display:none"></div>
+
+    <!-- Form -->
+    <form id="loginForm" autocomplete="on">
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email address</label>
+        <div class="input-icon-wrap">
+          <svg class="input-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16v16H4V4zm0 0l8 9 8-9"/>
+          </svg>
+          <input type="email" class="form-control" id="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="flex justify-between items-center mb-2">
+          <label class="form-label" style="margin:0" for="password">Password</label>
+          <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+        </div>
+        <div class="input-icon-wrap">
+          <svg class="input-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          <input type="password" class="form-control" id="password" placeholder="••••••••" autocomplete="current-password" required style="padding-right:40px"/>
+          <button type="button" class="eye-toggle" id="eyeBtn" title="Show/hide">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-check">
+          <input type="checkbox" id="rememberMe" checked />
+          <span class="form-check-label">Keep me signed in</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg" id="loginBtn">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+        </svg>
+        Sign In
+      </button>
+
+    </form>
+
+    <div class="auth-bottom">
+      Don't have an account? <a href="/register.html">Create one free</a>
+    </div>
+
+    <!-- Footer with legal links -->
+    <div style="text-align:center;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);font-size:0.72rem;color:var(--text-muted)">
+      <p style="margin-bottom:8px">BTEP - Binance Trade Executor Pro</p>
+      <p>By signing in, you agree to our <a href="#" style="color:var(--primary)">Terms of Service</a> and <a href="#" style="color:var(--primary)">Privacy Policy</a></p>
+      <p style="margin-top:8px;opacity:0.7">© 2026 BTEP. Educational trading tool.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="modal-overlay hidden" id="forgotModal">
+  <div class="modal">
+    <h3 class="modal-title">Reset Password</h3>
+    <p class="text-sm text-muted mb-4">Enter your email and we'll send you a reset link.</p>
+    <div class="form-group">
+      <input type="email" class="form-control" id="resetEmail" placeholder="you@example.com" />
+    </div>
+    <div id="resetAlert" class="alert" style="display:none"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" id="cancelResetBtn">Cancel</button>
+      <button class="btn btn-primary" id="sendResetBtn">Send Reset Link</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="/js/auth.js"></script>
+<script>
+(async () => {
+  const loader = document.getElementById('pageLoader');
+  const alertBox = document.getElementById('alertBox');
+
+  try {
+    // Init Firebase app
+    await initFirebase();
+  } catch (err) {
+    loader.classList.add('hidden');
+    alertBox.textContent = err.message || 'Failed to connect to backend. Is the server running?';
+    alertBox.style.display = 'flex';
+    return;
+  }
+
+  // If already logged in, redirect
+  firebase.auth().onAuthStateChanged(user => {
+    if (user) {
+      window.location.href = '/dashboard.html';
+    } else {
+      loader.classList.add('hidden');
+    }
+  });
+
+  // Password visibility
+  const eyeBtn = document.getElementById('eyeBtn');
+  const pwdInput = document.getElementById('password');
+  eyeBtn.addEventListener('click', () => {
+    pwdInput.type = pwdInput.type === 'password' ? 'text' : 'password';
+  });
+
+  // Login form
+  const loginForm = document.getElementById('loginForm');
+  const loginBtn = document.getElementById('loginBtn');
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email    = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    alertBox.style.display = 'none';
+    loginBtn.disabled = true;
+    loginBtn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px"></div> Signing in…';
+
+    try {
+      const persistence = document.getElementById('rememberMe').checked
+        ? firebase.auth.Auth.Persistence.LOCAL
+        : firebase.auth.Auth.Persistence.SESSION;
+      await firebase.auth().setPersistence(persistence);
+      const result = await firebase.auth().signInWithEmailAndPassword(email, password);
+      
+      // Sync login with backend (creates Firestore user document if new)
+      try {
+        const idToken = await result.user.getIdToken();
+        await fetch('/api/sync-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${idToken}` }
+        });
+      } catch (syncErr) {
+        console.warn('Sync login failed (local login succeeded):', syncErr.message);
+      }
+      
+      // onAuthStateChanged will redirect
+    } catch (err) {
+      alertBox.textContent = firebaseAuthError(err.code);
+      alertBox.style.display = 'flex';
+      loginBtn.disabled = false;
+      loginBtn.innerHTML = '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg> Sign In';
+    }
+  });
+
+  // Forgot password
+  const forgotModal = document.getElementById('forgotModal');
+  document.getElementById('forgotLink').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('resetEmail').value = document.getElementById('email').value;
+    forgotModal.classList.remove('hidden');
+  });
+  document.getElementById('cancelResetBtn').addEventListener('click', () => forgotModal.classList.add('hidden'));
+  document.getElementById('sendResetBtn').addEventListener('click', async () => {
+    const email = document.getElementById('resetEmail').value.trim();
+    const ra = document.getElementById('resetAlert');
+    if (!email) { ra.className='alert alert-danger'; ra.textContent='Enter your email'; ra.style.display='flex'; return; }
+    try {
+      await firebase.auth().sendPasswordResetEmail(email);
+      ra.className='alert alert-success';
+      ra.textContent='Reset link sent! Check your inbox.';
+      ra.style.display='flex';
+    } catch(err) {
+      ra.className='alert alert-danger';
+      ra.textContent=firebaseAuthError(err.code);
+      ra.style.display='flex';
+    }
+  });
+})();
+</script>
+</body>
+</html>

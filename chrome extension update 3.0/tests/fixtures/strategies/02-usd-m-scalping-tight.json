@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-03-24T12:01:00.000Z",
+  "extensionName": "Trade Executor Pro",
+  "strategyId": "usd-m-scalping-tight",
+  "description": "USD-M: 20x, tighter 3% ROI stop, small notional — scalping-style.",
+  "config": {
+    "marginMode": "ISOLATED",
+    "hedgeMode": true,
+    "marketType": "USD_FUTURES",
+    "orderType": "MARKET",
+    "limitPrice": null,
+    "timeInForce": "GTC",
+    "symbol": "BTCUSDT",
+    "notional": 15,
+    "leverage": 20,
+    "slippage": 0.2,
+    "reduceOnly": false,
+    "stopLoss": {
+      "enabled": true,
+      "initialStopLossEnabled": true,
+      "initialStopLoss": { "type": "percentage", "value": 3 },
+      "goodTillCancel": true,
+      "reduceOnly": true,
+      "closeOnTrigger": false,
+      "levelsEnabled": false,
+      "levels": []
+    },
+    "trailingStop": {
+      "enabled": false,
+      "levels": [{ "activation": { "type": "percentage", "value": 0.5 }, "callback": { "type": "percentage", "value": 0.3 } }],
+      "breakevenProtection": { "enabled": false, "trigger": { "type": "percentage", "value": 2 } },
+      "feeProtection": { "enabled": false, "trigger": { "type": "percentage", "value": 0 }, "protectedPct": 0.15 }
+    },
+    "takeProfit": { "enabled": false, "levels": [{ "target": { "type": "percentage", "value": 2 }, "closePct": 100 }] }
+  }
+}

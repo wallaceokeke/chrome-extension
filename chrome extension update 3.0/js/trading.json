@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-02-11T19:30:00.000Z",
+  "extensionName": "Trade Executor Pro",
+  "config": {
+    "marginMode": "ISOLATED",
+    "hedgeMode": true,
+    "marketType": "USD_FUTURES",
+    "orderType": "MARKET",
+    "limitPrice": null,
+    "symbol": "BTCUSDT",
+    "notional": 200,
+    "leverage": 10,
+    "slippage": 0.1,
+    "reduceOnly": false,
+    "stopLoss": {
+      "enabled": true,
+      "initialStopLoss": 10,
+      "goodTillCancel": true,
+      "reduceOnly": true,
+      "closeOnTrigger": false,
+      "enableMultiLevel": true,
+      "levels": [
+        { "triggerPct": 5, "newStopPct": 1 },
+        { "triggerPct": 8, "newStopPct": 4 },
+        { "triggerPct": 12, "newStopPct": 8 }
+      ]
+    },
+    "trailingStop": {
+      "enabled": false,
+      "levels": [],
+      "breakevenProtection": {
+        "enabled": false,
+        "triggerPct": 0
+      },
+      "feeProtection": {
+        "enabled": false,
+        "triggerPct": 0,
+        "protectedPct": 0
+      }
+    },
+    "takeProfit": {
+      "enabled": true,
+      "levels": [
+        { "targetPct": 15, "closePct": 100 }
+      ]
+    }
+  }
+}

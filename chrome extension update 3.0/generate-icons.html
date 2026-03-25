@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icons</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #131E2E; color: #E2E2E6; }
+    .icon-container { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; }
+    .icon-box { text-align: center; }
+    canvas { background: transparent; }
+    button { padding: 10px 20px; background: #5C86A3; color: #E2E2E6; border: none; 
+             font-weight: bold; cursor: pointer; margin: 5px; }
+    a { color: #5C86A3; }
+  </style>
+</head>
+<body>
+  <h1>Profie — Icon Generator</h1>
+  <p>Click each button to download the icon. Save them in the <code>icons</code> folder.</p>
+  
+  <div class="icon-container">
+    <div class="icon-box">
+      <canvas id="icon16" width="16" height="16"></canvas>
+      <br>
+      <button onclick="downloadIcon(16)">Download 16x16</button>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon48" width="48" height="48"></canvas>
+      <br>
+      <button onclick="downloadIcon(48)">Download 48x48</button>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon128" width="128" height="128"></canvas>
+      <br>
+      <button onclick="downloadIcon(128)">Download 128x128</button>
+    </div>
+  </div>
+  
+  <h2>Instructions:</h2>
+  <ol>
+    <li>Click each download button above</li>
+    <li>Save the files as <code>icon16.png</code>, <code>icon48.png</code>, and <code>icon128.png</code></li>
+    <li>Move them to the <code>icons</code> folder in your extension directory</li>
+    <li>Reload the extension in Chrome</li>
+  </ol>
+
+  <script>
+    function drawIcon(size) {
+      const canvas = document.getElementById('icon' + size);
+      const ctx = canvas.getContext('2d');
+
+      // Navy background with rounded corners
+      const radius = size * 0.22;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, radius);
+      ctx.fillStyle = '#131E2E';
+      ctx.fill();
+
+      // Shield shape
+      const cx = size / 2;
+      const sy = size * 0.11;
+      const sw = size * 0.60;
+      const sh = size * 0.78;
+
+      ctx.beginPath();
+      ctx.moveTo(cx, sy);
+      ctx.lineTo(cx + sw / 2, sy + sh * 0.22);
+      ctx.lineTo(cx + sw / 2, sy + sh * 0.56);
+      ctx.bezierCurveTo(cx + sw / 2, sy + sh, cx, sy + sh * 1.02, cx, sy + sh);
+      ctx.bezierCurveTo(cx, sy + sh * 1.02, cx - sw / 2, sy + sh, cx - sw / 2, sy + sh * 0.56);
+      ctx.lineTo(cx - sw / 2, sy + sh * 0.22);
+      ctx.closePath();
+      ctx.fillStyle = '#1F3048';
+      ctx.fill();
+      ctx.strokeStyle = '#CCCFD4';
+      ctx.lineWidth = Math.max(0.5, size * 0.025);
+      ctx.stroke();
+
+      // Bar chart inside shield
+      ctx.fillStyle = '#5C86A3';
+      const bw = size * 0.09;
+      const baseY = sy + sh * 0.91;
+      const bars = [
+        { x: cx - size * 0.24, h: size * 0.20 },
+        { x: cx - size * 0.10, h: size * 0.32 },
+        { x: cx + size * 0.04, h: size * 0.44 },
+        { x: cx + size * 0.18, h: size * 0.26 }
+      ];
+      bars.forEach(b => {
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(b.x, baseY - b.h, bw, b.h, 1);
+        } else {
+          ctx.rect(b.x, baseY - b.h, bw, b.h);
+        }
+        ctx.fill();
+      });
+    }
+    
+    function downloadIcon(size) {
+      const canvas = document.getElementById('icon' + size);
+      const link = document.createElement('a');
+      link.download = 'icon' + size + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+    
+    // Draw all icons
+    drawIcon(16);
+    drawIcon(48);
+    drawIcon(128);
+  </script>
+</body>
+</html>

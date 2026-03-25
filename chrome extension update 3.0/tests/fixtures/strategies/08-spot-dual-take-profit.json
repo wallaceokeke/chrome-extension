@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-03-24T12:07:00.000Z",
+  "extensionName": "Trade Executor Pro",
+  "strategyId": "spot-dual-take-profit",
+  "description": "Spot: two TP levels, ascending targets, 50/50 close split.",
+  "config": {
+    "marginMode": "ISOLATED",
+    "hedgeMode": false,
+    "marketType": "SPOT",
+    "orderType": "MARKET",
+    "limitPrice": null,
+    "timeInForce": "GTC",
+    "symbol": "ETHUSDT",
+    "notional": 60,
+    "leverage": 1,
+    "slippage": 0.15,
+    "reduceOnly": false,
+    "stopLoss": {
+      "enabled": true,
+      "initialStopLossEnabled": true,
+      "initialStopLoss": { "type": "percentage", "value": 6 },
+      "goodTillCancel": true,
+      "reduceOnly": false,
+      "closeOnTrigger": false,
+      "levelsEnabled": false,
+      "levels": []
+    },
+    "trailingStop": {
+      "enabled": false,
+      "levels": [{ "activation": { "type": "percentage", "value": 1 }, "callback": { "type": "percentage", "value": 2 } }],
+      "breakevenProtection": { "enabled": false, "trigger": { "type": "percentage", "value": 3 } },
+      "feeProtection": { "enabled": false, "trigger": { "type": "percentage", "value": 0 }, "protectedPct": 0.15 }
+    },
+    "takeProfit": {
+      "enabled": true,
+      "levels": [
+        { "target": { "type": "percentage", "value": 3 }, "closePct": 50 },
+        { "target": { "type": "percentage", "value": 9 }, "closePct": 50 }
+      ]
+    }
+  }
+}

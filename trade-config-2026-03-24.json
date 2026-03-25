@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-03-24T21:36:16.780Z",
+  "extensionName": "Trade Executor Pro",
+  "config": {
+    "marginMode": "ISOLATED",
+    "hedgeMode": true,
+    "marketType": "USD_FUTURES",
+    "orderType": "MARKET",
+    "limitPrice": null,
+    "timeInForce": "GTC",
+    "symbol": "BTCUSDT",
+    "notional": 25,
+    "leverage": 10,
+    "slippage": 0.1,
+    "reduceOnly": false,
+    "stopLoss": {
+      "enabled": true,
+      "initialStopLossEnabled": true,
+      "initialStopLoss": {
+        "type": "percentage",
+        "value": 5
+      },
+      "goodTillCancel": true,
+      "reduceOnly": true,
+      "closeOnTrigger": false,
+      "levelsEnabled": false,
+      "levels": [
+        {
+          "trigger": {
+            "type": "percentage",
+            "value": 2
+          },
+          "newStop": {
+            "type": "percentage",
+            "value": 3
+          }
+        }
+      ]
+    },
+    "trailingStop": {
+      "enabled": false,
+      "levels": [
+        {
+          "activation": {
+            "type": "percentage",
+            "value": 1
+          },
+          "callback": {
+            "type": "percentage",
+            "value": 2
+          }
+        }
+      ],
+      "breakevenProtection": {
+        "enabled": false,
+        "trigger": {
+          "type": "percentage",
+          "value": 4
+        }
+      },
+      "feeProtection": {
+        "enabled": false,
+        "trigger": {
+          "type": "percentage",
+          "value": 0
+        },
+        "protectedPct": 0.15
+      }
+    },
+    "takeProfit": {
+      "enabled": false,
+      "levels": [
+        {
+          "target": {
+            "type": "percentage",
+            "value": 5
+          },
+          "closePct": 100
+        }
+      ]
+    }
+  }
+}

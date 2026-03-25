@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Profie",
+  "version": "1.0.0",
+  "description": "Profie — Professional trade execution with advanced stop-loss and take-profit features",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms",
+    "notifications",
+    "identity"
+  ],
+  "host_permissions": [
+    "https://api.binance.com/*",
+    "https://testnet.binancefuture.com/*",
+    "https://fapi.binance.com/*",
+    "https://dapi.binance.com/*",
+    "https://testnet.binance.vision/*",
+    "https://*.binancefuture.com/*",
+    "https://*.binance.com/*",
+    "https://identitytoolkit.googleapis.com/*",
+    "https://securetoken.googleapis.com/*",
+    "https://binanceconnect.vercel.app/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://*.firebaseapp.com/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Profie — Click to open trade panel"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.binance.com/*",
+        "https://demo.binance.com/*"
+      ],
+      "js": ["js/content-script.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html", "styles/popup.css", "js/*.js"],
+      "matches": ["https://*.binance.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "icons/binance.png",
+    "48": "icons/binance.png",
+    "128": "icons/binance.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

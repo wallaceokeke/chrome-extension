@@ -1,0 +1,2 @@
+/* Icon placeholder - Replace with actual PNG */
+/* This is a data URI for a 16x16 icon */

@@ -1,0 +1,41 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-03-24T12:03:00.000Z",
+  "extensionName": "Trade Executor Pro",
+  "strategyId": "usd-m-trailing-with-stops",
+  "description": "USD-M: initial SL + market stops + trailing; separations ≥0.5% vs validation buffer rule.",
+  "config": {
+    "marginMode": "ISOLATED",
+    "hedgeMode": true,
+    "marketType": "USD_FUTURES",
+    "orderType": "MARKET",
+    "limitPrice": null,
+    "timeInForce": "GTC",
+    "symbol": "BTCUSDT",
+    "notional": 50,
+    "leverage": 10,
+    "slippage": 0.1,
+    "reduceOnly": false,
+    "stopLoss": {
+      "enabled": true,
+      "initialStopLossEnabled": true,
+      "initialStopLoss": { "type": "percentage", "value": 4 },
+      "goodTillCancel": true,
+      "reduceOnly": true,
+      "closeOnTrigger": false,
+      "levelsEnabled": true,
+      "levels": [
+        { "trigger": { "type": "percentage", "value": 3 }, "newStop": { "type": "percentage", "value": 1.5 } }
+      ]
+    },
+    "trailingStop": {
+      "enabled": true,
+      "levels": [
+        { "activation": { "type": "percentage", "value": 8 }, "callback": { "type": "percentage", "value": 1.2 } }
+      ],
+      "breakevenProtection": { "enabled": false, "trigger": { "type": "percentage", "value": 5 } },
+      "feeProtection": { "enabled": false, "trigger": { "type": "percentage", "value": 0 }, "protectedPct": 0.15 }
+    },
+    "takeProfit": { "enabled": false, "levels": [{ "target": { "type": "percentage", "value": 15 }, "closePct": 100 }] }
+  }
+}
